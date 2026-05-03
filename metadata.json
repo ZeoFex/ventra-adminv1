@@ -1,0 +1,6 @@
+{
+  "name": "VentraPOS Admin",
+  "description": "High-performance internal admin dashboard for managing commercial entities, subscriptions, and platform health.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

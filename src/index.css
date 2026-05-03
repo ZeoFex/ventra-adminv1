@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Geist:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-h: "Plus Jakarta Sans", sans-serif;
+  --font-ui: "Geist", sans-serif;
+
+  /* Default Theme Variables (Light Mode) */
+  --color-surface: #F8FAFC;
+  --color-surface-dim: #F1F5F9;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F8FAFC;
+  --color-surface-container: #F1F5F9;
+  --color-surface-container-high: #E2E8F0;
+  --color-surface-container-highest: #CBD5E1;
+  
+  --color-on-surface: #0F172A;
+  --color-on-surface-variant: #475569;
+  --color-inverse-surface: #1E293B;
+  --color-inverse-on-surface: #F8FAFC;
+  
+  --color-outline: #94A3B8;
+  --color-outline-variant: #E2E8F0;
+  
+  --color-primary: #006C49;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #DCFCE7;
+  --color-on-primary-container: #003824;
+  
+  --color-secondary: #475569;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F1F5F9;
+  --color-on-secondary-container: #1E293B;
+  
+  --color-tertiary: #954642;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FEE2E2;
+  --color-on-tertiary-container: #3E0406;
+  
+  --color-error: #B91C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEE2E2;
+  --color-on-error-container: #450A0A;
+
+  /* Spacing Scale */
+  --spacing-base: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+/* Dark Mode Overrides */
+.dark {
+  --color-surface: #101412;
+  --color-surface-dim: #101412;
+  --color-surface-bright: #363a37;
+  --color-surface-container-lowest: #0b0f0c;
+  --color-surface-container-low: #181d1a;
+  --color-surface-container: #1c211e;
+  --color-surface-container-high: #262b28;
+  --color-surface-container-highest: #313632;
+  
+  --color-on-surface: #dfe4de;
+  --color-on-surface-variant: #bec9c0;
+  --color-inverse-surface: #dfe4de;
+  --color-inverse-on-surface: #2d322e;
+  
+  --color-outline: #88938b;
+  --color-outline-variant: #3f4943;
+  
+  --color-primary: #81d8ad;
+  --color-on-primary: #003824;
+  --color-primary-container: #006c49;
+  --color-on-primary-container: #93eabe;
+  
+  --color-secondary: #a0d1bc;
+  --color-on-secondary: #03382a;
+  --color-secondary-container: #204f3f;
+  --color-on-secondary-container: #8fbfab;
+  
+  --color-tertiary: #ffb3ae;
+  --color-on-tertiary: #5b1a19;
+  --color-tertiary-container: #954642;
+  --color-on-tertiary-container: #ffccc8;
+  
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased transition-colors duration-200;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-surface-container-highest rounded-full;
+}
