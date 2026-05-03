@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { History, Loader2, Search, Filter, Download } from 'lucide-react';
+import { History, Search, Filter, Download } from 'lucide-react';
 import { platformService } from '../services/api';
 import { cn } from '../lib/utils';
+import { AuditLogsPageSkeleton } from '../components/LoadingSkeletons';
 
 export function AuditLogsPage() {
   const { data: logs, isLoading } = useQuery({
@@ -10,11 +11,7 @@ export function AuditLogsPage() {
   });
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-full">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
+    return <AuditLogsPageSkeleton />;
   }
 
   const logEntries = Array.isArray(logs) ? logs : (logs?.items || []);

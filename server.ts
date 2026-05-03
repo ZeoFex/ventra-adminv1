@@ -9,46 +9,71 @@ dotenv.config();
 const VENTRA_API_URL = process.env.VENTRA_API_URL || "https://www.ventrapos.com";
 const VENTRA_PLATFORM_KEY = process.env.VENTRA_PLATFORM_KEY;
 
+/** Outbound proxy timeout so a hung upstream does not hold the browser open forever */
+const UPSTREAM_TIMEOUT_MS = Number(process.env.VENTRA_PROXY_TIMEOUT_MS) || 60_000;
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
 
   app.use(express.json());
 
-  // Platform Proxy Route
-  // Forwards /api/platform/* to VentraPOS with the Platform Key
-  app.all("/api/platform/*", async (req, res) => {
+  // Platform proxy: /api/platform/... (Express 4 path patterns do not treat `*` as a glob; use mount + originalUrl.)
+  app.use("/api/platform", async (req, res) => {
     try {
       if (!VENTRA_PLATFORM_KEY) {
         return res.status(500).json({ error: "VENTRA_PLATFORM_KEY not configured on server" });
       }
 
-      const targetPath = req.path;
+      const pathname = req.originalUrl.split("?")[0];
+      const hasBody =
+        req.body && typeof req.body === "object" && Object.keys(req.body).length > 0;
       const response = await axios({
         method: req.method,
-        url: `${VENTRA_API_URL}${targetPath}`,
+        url: `${VENTRA_API_URL}${pathname}`,
+        timeout: UPSTREAM_TIMEOUT_MS,
         headers: {
           ...req.headers,
           host: new URL(VENTRA_API_URL).host,
           "X-Ventra-Platform-Key": VENTRA_PLATFORM_KEY,
         },
-        data: req.body,
+        data: hasBody ? req.body : undefined,
         params: req.query,
       });
 
       res.status(response.status).json(response.data);
     } catch (error: any) {
+      if (error.code === "ECONNABORTED") {
+        return res.status(504).json({ error: "Upstream VentraPOS request timed out", pathname: req.originalUrl.split("?")[0] });
+      }
       console.error("Platform Proxy Error:", error.response?.data || error.message);
       res.status(error.response?.status || 500).json(error.response?.data || { error: error.message });
     }
   });
 
-  // Auth Login Proxy
-  app.post("/api/auth/login", async (req, res) => {
+  // Superadmin auth (not tenant /api/auth/*)
+  app.use("/api/superadmin/auth", async (req, res) => {
     try {
-      const response = await axios.post(`${VENTRA_API_URL}/api/auth/login`, req.body);
+      const pathname = req.originalUrl.split("?")[0];
+      const hasBody =
+        req.body && typeof req.body === "object" && Object.keys(req.body).length > 0;
+      const response = await axios({
+        method: req.method,
+        url: `${VENTRA_API_URL}${pathname}`,
+        timeout: UPSTREAM_TIMEOUT_MS,
+        headers: {
+          ...req.headers,
+          host: new URL(VENTRA_API_URL).host,
+        },
+        data: hasBody ? req.body : undefined,
+        params: req.query,
+      });
       res.status(response.status).json(response.data);
     } catch (error: any) {
+      if (error.code === "ECONNABORTED") {
+        return res.status(504).json({ error: "Upstream VentraPOS request timed out", pathname: req.originalUrl.split("?")[0] });
+      }
+      console.error("Superadmin auth proxy error:", error.response?.data || error.message);
       res.status(error.response?.status || 500).json(error.response?.data || { error: error.message });
     }
   });

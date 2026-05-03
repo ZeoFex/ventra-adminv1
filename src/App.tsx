@@ -4,7 +4,7 @@
  */
 
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { cn } from './lib/utils';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
@@ -15,7 +15,7 @@ import { MerchantDetailsPage } from './pages/MerchantDetailsPage';
 import { AuditLogsPage } from './pages/AuditLogsPage';
 import { useAuthStore } from './store/useAuthStore';
 
-function DashboardLayout({ children, isDark, onToggleTheme }: { children: React.ReactNode, isDark: boolean, onToggleTheme: () => void }) {
+function DashboardLayout({ children, isDark, onToggleTheme }: { children: ReactNode; isDark: boolean; onToggleTheme: () => void }) {
   return (
     <div className="min-h-screen bg-surface">
       <Sidebar />

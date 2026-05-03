@@ -13,7 +13,7 @@ Internal **superadmin** dashboard for [VentraPOS](https://www.ventrapos.com). It
 
 - Node.js 20+ (recommended)
 - A VentraPOS **platform API key** (`VENTRA_PLATFORM_API_KEYS` on the backend; sent as `X-Ventra-Platform-Key`)
-- Staff credentials for **`POST /api/auth/login`** if you use the in-app login flow
+- Superadmin credentials for **`POST /api/superadmin/auth/login`** if you use the in-app login flow (not tenant **`/api/auth/login`**)
 
 ## Configuration
 
@@ -46,7 +46,7 @@ Open [http://localhost:3000](http://localhost:3000) after `npm run dev`.
 ## How it talks to the API
 
 1. **Platform data**: Browser calls same-origin paths like `/api/platform/overview`. Express forwards them to `${VENTRA_API_URL}` with **`X-Ventra-Platform-Key`** set from `VENTRA_PLATFORM_KEY` (see `server.ts`).
-2. **Login**: `POST /api/auth/login` is proxied without the platform key; the app stores the returned JWT and sends **`Authorization: Bearer …`** on subsequent requests (platform routes still rely on the server-injected platform key).
+2. **Superadmin login**: `POST /api/superadmin/auth/login` (and **`/api/superadmin/auth/logout`**, **`GET …/session`**) are proxied without the platform key; the app stores the returned JWT and sends **`Authorization: Bearer …`** on later requests (platform routes still rely on the server-injected platform key).
 
 The OpenAPI reference in this repo is **`api-1.json`** (VentraPOS API v1). Track implementation work in **[`PLATFORM_API_TODO.md`](./PLATFORM_API_TODO.md)**.
 
@@ -64,7 +64,8 @@ The spec defines **GET** list/read endpoints across the platform surface, plus *
 | `GET /api/platform/businesses/{id}` | Merchant detail page |
 | `GET /api/platform/billing/summary` | Directory summary strip |
 | `GET /api/platform/audit-logs` | Audit logs table |
-| `POST /api/auth/login` | Login (not under `/api/platform`, but required for session UX) |
+| `POST /api/superadmin/auth/login` | Login (OpenAPI `superadmin`; not `/api/auth/*`) |
+| `POST /api/superadmin/auth/logout` | Logout (called from sidebar before clearing local session) |
 
 ### In the UI as placeholders (no platform API yet)
 
@@ -104,7 +105,7 @@ These are **GET** in `api-1.json` but have no `platformService` methods or pages
 ## Repository layout (app code)
 
 ```
-server.ts              # Express + Vite middleware; proxies /api/platform/* and /api/auth/login
+server.ts              # Express + Vite middleware; proxies /api/platform/* and /api/superadmin/auth/*
 src/
   App.tsx              # Routes and shell layout
   main.tsx             # Query client + root

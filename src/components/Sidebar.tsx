@@ -2,13 +2,19 @@ import { LayoutDashboard, Store, ReceiptText, Settings, CircleHelp, LogOut, Hist
 import { NavLink, useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
 import { useAuthStore } from '../store/useAuthStore';
+import { authService } from '../services/api';
 
 export function Sidebar() {
   const logout = useAuthStore(state => state.logout);
   const user = useAuthStore(state => state.user);
   const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await authService.logout();
+    } catch {
+      // Still clear local session if the server session is already gone
+    }
     logout();
     navigate('/');
   };

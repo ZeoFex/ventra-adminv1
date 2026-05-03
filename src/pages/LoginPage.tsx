@@ -1,6 +1,6 @@
 import { Shield, Lock, Mail, ExternalLink, ShieldCheck, Fingerprint, Loader2 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
 import { authService } from '../services/api';
 
@@ -11,7 +11,7 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const loginStore = useAuthStore(state => state.login);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);

@@ -14,7 +14,8 @@ Check items off as you wire each **`/api/platform/*`** surface from [`api-1.json
 - [x] `GET /api/platform/businesses/{id}` — Merchant detail
 - [x] `GET /api/platform/billing/summary` — Directory summary cards
 - [x] `GET /api/platform/audit-logs` — Audit logs page
-- [x] `POST /api/auth/login` — Login (not `/api/platform/*`, but session entry)
+- [x] `POST /api/superadmin/auth/login` — Login (OpenAPI `superadmin`; tenant `/api/auth/login` is not used)
+- [x] `POST /api/superadmin/auth/logout` — Sidebar logout (best-effort before clearing local state)
 
 ---
 
