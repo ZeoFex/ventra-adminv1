@@ -14,7 +14,7 @@ const UPSTREAM_TIMEOUT_MS = Number(process.env.VENTRA_PROXY_TIMEOUT_MS) || 60_00
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   app.use(express.json());
 
