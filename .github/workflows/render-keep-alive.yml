@@ -1,0 +1,34 @@
+# Periodically hits the Render URL so the free-tier web service stays warm.
+# Optional: set repo secret KEEP_ALIVE_URL to override the default (e.g. preview deploy).
+name: Render keep-alive
+
+on:
+  schedule:
+    # UTC. Render free instances idle out after ~15 minutes without traffic.
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: render-keep-alive
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping deployed URL
+        env:
+          KEEP_ALIVE_URL: ${{ secrets.KEEP_ALIVE_URL }}
+        run: |
+          set -euo pipefail
+          URL="${KEEP_ALIVE_URL:-https://admin.ventrapos.com}"
+          echo "GET ${URL}"
+          curl -fsS \
+            --max-time 120 \
+            --retry 2 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            -o /dev/null \
+            "$URL"
+          echo "OK"
